@@ -5,6 +5,10 @@ export type { Database } from "./__generated__/db-types";
 export type Client = PostgrestClient<Database>;
 
 export const createClient = (url: string, apiKey: string): Client => {
+  console.info({
+    url,
+    apiKey,
+  });
   const client = new PostgrestClient<Database>(url, {
     headers: {
       apikey: apiKey,

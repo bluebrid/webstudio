@@ -93,7 +93,9 @@ export default defineConfig(({ mode }) => {
     },
     server: {
       // Service-to-service OAuth token call requires a specified host for the wstd.dev domain
-      host: "wstd.dev",
+      // host: "wstd.dev",
+      host: "localhost",
+      port: "8899",
       // Needed for SSL
       proxy: {},
 

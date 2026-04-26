@@ -152,6 +152,7 @@ export const parseBuilderUrl = (urlStr: string) => {
 
   const sourceUrl = new URL(url.origin);
   sourceUrl.protocol = "https";
+  console.info("================");
   sourceUrl.host = fragments.filter(Boolean).join(".");
 
   return {

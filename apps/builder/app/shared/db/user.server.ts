@@ -42,7 +42,7 @@ const genericCreateAccount = async (
   // https://github.com/PostgREST/postgrest/blob/bfbd033c6e9f38cfbc8b1cfe19ee009a9379e3dd/docs/references/errors.rst#L234
   if (dbUser.error.code !== "PGRST116") {
     console.error(dbUser.error);
-    throw new Error("User not found");
+    throw new Error("User not found2222");
   }
 
   const newUser = await context.postgrest.client

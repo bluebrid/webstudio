@@ -82,7 +82,6 @@ export const loader = async ({
   const headers = new Headers();
 
   headers.append("Set-Cookie", await returnToCookie.serialize(returnTo));
-
   return json(
     {
       isSecretLoginEnabled: env.DEV_LOGIN === "true",

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { authPath } from "~/shared/router-utils";
 
 export const SecretLogin = () => {
-  const [show, setShow] = useState(false);
+  const [show, setShow] = useState(true);
   if (show) {
     return (
       <form
@@ -17,6 +17,7 @@ export const SecretLogin = () => {
             type="text"
             minLength={2}
             required
+            value="6cf80d3369ffed435171ae49554f73937fce1287bbad7d34afb30357fb52bc97"
             autoFocus
             placeholder="Auth secret"
             css={{ flexGrow: 1 }}

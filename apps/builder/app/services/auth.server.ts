@@ -29,7 +29,7 @@ export const callbackOrigin =
     : env.DEPLOYMENT_ENVIRONMENT === "staging" ||
         env.DEPLOYMENT_ENVIRONMENT === "development"
       ? `https://${transformRefToAlias(staticEnv.GITHUB_REF_NAME ?? "main")}.${env.DEPLOYMENT_ENVIRONMENT}.webstudio.is`
-      : `https://wstd.dev:${env.PORT || 5173}`;
+      : `https://localhost:${env.PORT || 8899}`;
 
 const strategyCallback = async ({
   profile,
@@ -63,6 +63,8 @@ export const authenticator = new Authenticator<SessionData>(sessionStorage, {
 });
 
 if (env.GH_CLIENT_ID && env.GH_CLIENT_SECRET) {
+  console.info(`${callbackOrigin}${authCallbackPath({ provider: "github" })}`);
+
   const github = new GitHubStrategy(
     {
       clientID: env.GH_CLIENT_ID,
@@ -90,7 +92,7 @@ if (env.DEV_LOGIN === "true") {
   authenticator.use(
     new FormStrategy(async ({ form, request }) => {
       const secretValue = form.get("secret");
-
+      console.info("==================1:", secretValue);
       if (secretValue == null) {
         throw new Error("Secret is required");
       }
@@ -98,12 +100,16 @@ if (env.DEV_LOGIN === "true") {
       const [secret, email = "hello@webstudio.is"] = secretValue
         .toString()
         .split(":");
-
+      console.info("==================2:", secret);
+      console.info("==================3:", env.AUTH_SECRET);
       if (secret === env.AUTH_SECRET) {
         try {
+          console.info("==================5:");
           const context = await createContext(request);
-
+          console.info("==================7:", context);
+          console.info("==================7:", email);
           const user = await db.user.createOrLoginWithDev(context, email);
+          console.info("==================4:", user);
           return {
             userId: user.id,
             createdAt: Date.now(),

@@ -92,7 +92,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       };
 
   throw new Response(JSON.stringify(error), {
-    status: 400,
+    status: 404,
     headers: {
       "Content-Type": "application/json",
       // Clear the error from the session

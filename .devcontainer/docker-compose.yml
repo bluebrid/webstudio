@@ -36,7 +36,7 @@ services:
       POSTGRES_DB: webstudio
 
     ports:
-      - ${PGPORT:-5432}:5432
+      - ${PGPORT:-5442}:5432
       - 3000:3000
 
     healthcheck:

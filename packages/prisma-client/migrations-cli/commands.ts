@@ -258,15 +258,16 @@ If you're sure no other process is running, please delete the lockfile:
 };
 
 export const migrate = async () => {
+  console.info("====================0:");
   const status = await getStatus();
-
+  console.info("====================1:");
   ensureNoFailed(status);
 
   if (status.pending.length === 0) {
     logger.info("No pending migrations\n");
     process.exit(0);
   }
-
+  console.info("====================:", status.pending);
   await up();
 };
 

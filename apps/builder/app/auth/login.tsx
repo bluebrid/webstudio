@@ -39,7 +39,7 @@ export const Login = ({
       justify="center"
       css={{
         height: "100vh",
-        background: theme.colors.brandBackgroundDashboard,
+        // background: theme.colors.brandBackgroundDashboard,
       }}
     >
       <Flex
@@ -56,10 +56,10 @@ export const Login = ({
           },
         }}
       >
-        <WebstudioIcon size={48} />
+        {/* <WebstudioIcon size={48} />
         <Text variant="brandSectionTitle" as="h1" align="center">
           Welcome to Webstudio
-        </Text>
+        </Text> */}
 
         <TooltipProvider>
           <Flex direction="column" gap="3" css={{ width: "100%" }}>
@@ -84,7 +84,8 @@ export const Login = ({
                 formAction={authPath({ provider: "github" })}
               >
                 Sign in with GitHub
-              </Button>
+              </Button>{" "}
+              {/* */}
             </Form>
             {isSecretLoginEnabled && <SecretLogin />}
           </Flex>

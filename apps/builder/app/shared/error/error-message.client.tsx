@@ -14,7 +14,7 @@ const pageStyle = css({
   justifyItems: "center",
   alignContent: "start",
   inset: 0,
-  background: theme.colors.brandBackgroundDashboard,
+  // background: theme.colors.brandBackgroundDashboard,
   paddingTop: "10vh",
   // prevent global root styles override error color
   color: theme.colors.black,
@@ -32,9 +32,9 @@ export const ErrorMessage = ({
 }) => {
   return (
     <Grid className={pageStyle()} justify={"center"} gap={6}>
-      <AccessibleIcon label="Logo">
+      {/* <AccessibleIcon label="Logo">
         <WebstudioIcon size="60" />
-      </AccessibleIcon>
+      </AccessibleIcon> */}
       <div />
       <div />
       <Text
@@ -95,7 +95,7 @@ export const ErrorMessage = ({
           color="contrast"
           underline="none"
         >
-          Go Home
+          Go Home 1
         </Link>
       </Grid>
     </Grid>
